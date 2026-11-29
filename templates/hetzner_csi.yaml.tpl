@@ -190,7 +190,7 @@ spec:
       initContainers:
       containers:
         - name: csi-node-driver-registrar
-          image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.0
+          image: registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.18.1
           imagePullPolicy: IfNotPresent
           args:
             - --kubelet-registration-path=/var/lib/kubelet/plugins/csi.hetzner.cloud/socket
@@ -203,7 +203,7 @@ spec:
             limits: {}
             requests: {}
         - name: liveness-probe
-          image: registry.k8s.io/sig-storage/livenessprobe:v2.20.0
+          image: registry.k8s.io/sig-storage/livenessprobe:v2.20.1
           imagePullPolicy: IfNotPresent
           volumeMounts:
           - mountPath: /run/csi
@@ -212,7 +212,7 @@ spec:
             limits: {}
             requests: {}
         - name: hcloud-csi-driver
-          image: docker.io/hetznercloud/hcloud-csi-driver:v2.24.0 # x-releaser-pleaser-version
+          image: docker.io/hetznercloud/hcloud-csi-driver:v2.24.3 # x-releaser-pleaser-version
           imagePullPolicy: IfNotPresent
           args:
             - -node
@@ -312,7 +312,7 @@ spec:
       initContainers:
       containers:
         - name: hcloud-csi-driver
-          image: docker.io/hetznercloud/hcloud-csi-driver:v2.24.0 # x-releaser-pleaser-version
+          image: docker.io/hetznercloud/hcloud-csi-driver:v2.24.3 # x-releaser-pleaser-version
           imagePullPolicy: IfNotPresent
           args:
             - -controller
@@ -355,19 +355,20 @@ spec:
             - name: socket-dir
               mountPath: /run/csi
         - name: csi-attacher
-          image: registry.k8s.io/sig-storage/csi-attacher:v4.13.0
+          image: registry.k8s.io/sig-storage/csi-attacher:v4.13.1
           imagePullPolicy: IfNotPresent
           resources:
             limits: {}
             requests: {}
           args:
             - --default-fstype=ext4
+            - --timeout=60s
           volumeMounts:
           - name: socket-dir
             mountPath: /run/csi
 
         - name: csi-resizer
-          image: registry.k8s.io/sig-storage/csi-resizer:v2.2.1
+          image: registry.k8s.io/sig-storage/csi-resizer:v2.3.1
           imagePullPolicy: IfNotPresent
           resources:
             limits: {}
@@ -377,7 +378,7 @@ spec:
             mountPath: /run/csi
 
         - name: csi-provisioner
-          image: registry.k8s.io/sig-storage/csi-provisioner:v6.3.0
+          image: registry.k8s.io/sig-storage/csi-provisioner:v6.4.1
           imagePullPolicy: IfNotPresent
           resources:
             limits: {}
@@ -392,7 +393,7 @@ spec:
             mountPath: /run/csi
 
         - name: liveness-probe
-          image: registry.k8s.io/sig-storage/livenessprobe:v2.20.0
+          image: registry.k8s.io/sig-storage/livenessprobe:v2.20.1
           imagePullPolicy: IfNotPresent
           resources:
             limits: {}
