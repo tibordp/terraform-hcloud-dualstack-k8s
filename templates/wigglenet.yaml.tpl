@@ -71,7 +71,7 @@ spec:
       serviceAccountName: wigglenet
       containers:
       - name: wigglenet
-        image: ghcr.io/tibordp/wigglenet:v0.8.0
+        image: ghcr.io/tibordp/wigglenet:v0.9.0
         imagePullPolicy: IfNotPresent
         env:
         - name: NODE_NAME
